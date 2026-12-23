@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unai Bernal — Mathematics & Data Analytics</title>
+<meta name="description" content="Unai Bernal’s portfolio. Explore a factory sensor simulation built with Java, SQL and Python.">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(88%,1180px);background:#faf9f5;color:#191b24;font:17px/1.6 Arial,sans-serif}
+header,nav,footer,.actions,summary{display:flex;align-items:center;gap:26px}header,footer,summary{justify-content:space-between}header{height:92px;border-bottom:1px solid #ccc;font-size:15px}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#2847db}header b{font:bold 25px Arial;letter-spacing:-2px}em,span,small{color:#2548da}
+main,section{display:grid;grid-template-columns:1fr 1fr;align-items:center}main{min-height: min(680px,74vh);padding:62px 0;gap:2%}
+h1,h2,h3{font:normal clamp(64px,8.2vw,118px)/1 Georgia;letter-spacing:-.07em;margin:24px 0}h2{font-size:clamp(44px,5vw,72px);margin-top:0}h3{font-size:36px;letter-spacing:-.04em}
+p{color:#494e59;max-width:47ch}main p{font-size:clamp(18px,1.55vw,22px);max-width:36ch}
+small{font:600 12px monospace;letter-spacing:.1em;text-transform:uppercase}
+.actions{margin-top:36px;font-size:15px}.primary{background:#2548da;color:white!important;padding:14px 22px;border-radius:28px}.primary:hover{background:#1734a8}
+figure{margin:0;min-width:0}canvas{width:100%;display:block;aspect-ratio:1.32}
+label{display:flex;justify-content:center;gap:14px;align-items:center;font:12px monospace;color:#555}input{accent-color:#2548da;width:32%}
+section{border-top:1px solid #bbb;padding:68px 0;gap:6%;align-items:start}
+article{background:#142866;color:white;padding:8%;border-radius:16px}article p{color:#d8e2ff}article small{color:#a7c7ff}summary{cursor:pointer;border-top:1px solid #ffffff50;padding-top:18px;margin-top:30px}summary:after{content:"+";font-size:24px}details[open] summary:after{content:"−"}footer{border-top:1px solid #ccc;padding:30px 0;font-size:14px}
+@media(max-width:800px){main,section{grid-template-columns:1fr;gap:32px;padding:44px 0}header{height:72px}nav,.actions{gap:16px}figure{max-width:500px;width:100%;margin:auto}h1{font-size:16vw}small{font-size:11px}body{font-size:16px}}
+</style>
+<header id="top"><b>UB<span>.</span></b><nav><a href="#work">Projects</a><a href="#about">About</a></nav></header>
+<main><div><small>Mathematics & Data Analytics</small>
+<h1>Unai Bernal<span>.</span></h1>
+<p>I study mathematics at Anderson University. I build simulations and use statistics to understand the data they produce.</p>
+<div class="actions"><a class="primary" href="#work">Explore my work ↓</a><a href="#about">About me</a></div></div>
+<figure><canvas width="1320" height="1000" aria-label="Wireframe plot of a damped radial wave"></canvas>
+<label>Wave frequency <input type="range" min="1" max="7" step=".1" value="3.2"><output>3.2</output></label></figure></main>
+<section id="work"><div><h2>Selected work</h2><small>Data engineering / Simulation</small>
+<p>How do you turn a continuous stream of sensor readings into a dataset you can actually analyze?</p></div>
+<article><small>Java &nbsp; / &nbsp; SQL &nbsp; / &nbsp; Python</small><h3>IoT Factory</h3>
+<p>I built a virtual factory in Java, stored its sensor readings in a SQL database and used a Python notebook to clean and explore the data.</p>
+<details><summary>Inside the pipeline</summary>
+<p><strong>Simulation.</strong> Java generates readings from virtual sensors, so I can work with industrial data without physical equipment.</p>
+<p><strong>Storage.</strong> A SQL database keeps the readings available after the simulation ends. I can revisit the same run as I refine the analysis.</p>
+<p><strong>Analysis.</strong> I query the database from Python and inspect the readings in a notebook. My next step is to compare groups statistically in R.</p></details></article></section>
+<section id="about"><h2>About me</h2><div>I’m from Pamplona, Spain. After two years studying Data Science at the Public University of Navarre, I moved to South Carolina to pursue a B.S. in Mathematics with a minor in Data Analytics at Anderson University.
+<p>Outside the classroom, I play goalkeeper in NCAA Division II. I’m particularly interested in data engineering, machine learning and applied statistics.</p>
+<small>Tools I use</small><p>Python · R · SQL · Java · Git</p></div></section>
+<footer>Unai Bernal<a href="#top">Back to top ↑</a></footer>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d');
+const slider=document.querySelector('input');
+function draw(){
+ const frequency=Number(slider.value);
+ document.querySelector('output').value=frequency.toFixed(1);
+ ctx.clearRect(0,0,1320,1000);
+ ctx.strokeStyle='#2548da';ctx.lineWidth=1.8;ctx.fillStyle='#faf9f5';
+ function project(i,j){
+  const x=i/36,y=j/36,r=Math.hypot(x,y);
+  const height=Math.cos(frequency*r*3.1)*Math.exp(-2.8*r*r);
+  return [660+356*x-288*y,536+182*x+234*y-402*height];
+ }
+ for(let j=-36;j<36;j++){
+  ctx.beginPath();
+  for(let i=-36;i<=36;i++)ctx.lineTo(...project(i,j));
+  for(let i=36;i>=-36;i--)ctx.lineTo(...project(i,j+1));
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();
+  for(let i=-36;i<=36;i++){ctx.moveTo(...project(i,j));ctx.lineTo(...project(i,j+1))}
+  ctx.stroke();
+ }
+}
+slider.oninput=draw;draw();
+</script>
+</html>
