@@ -68,58 +68,74 @@ body:has(dialog[open])>:not(dialog),dialog .line{display:none}
 dialog[open]{position:static;width:100%;max-width:none;max-height:none;overflow:visible;padding:0;margin:0}
 dialog::backdrop{background:white}dialog p{font-size:11pt}
 }
+.chart{padding:26px 28px;background:#102e44;border-radius:12px;color:white}
+.chart small{color:#a2e3d5;letter-spacing:.08em}
+.bar{display:grid;grid-template-columns:32px 1fr 54px;align-items:center;gap:12px;font:15px/1.5 Arial;margin:15px 0;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:10px;background:#a7bdcb;border-radius:2px}
+.bar:last-of-type i{background:#69ddbc}
+.chart p{color:#cfdee6;font-size:14px}
+details{margin-top:32px;border-top:1px solid var(--rule);padding:20px 0 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details p{max-width:76ch;margin-top:16px}
+.actions{flex-wrap:wrap}
+@media(max-width:520px){.chart{padding:18px}.actions{gap:16px}nav a:last-child{display:inline}nav a:nth-child(2){display:none}footer{flex-wrap:wrap;gap:14px}}
+@media print{dialog li{font-size:10.5pt}dialog h3{margin-top:12px}dialog ul{margin:6px 0}}
 </style>
 </head>
 <body>
 <header id="top"><a href="#top" class="brand" aria-label="Unai Bernal">UB<i>.</i></a>
-<nav><a href="#work">Projects</a><a href="#education">Education</a><a href="https://github.com/unaibernal">GitHub ↗</a></nav></header>
+<nav><a href="#work">Projects</a><a href="#education">Education</a><a href="https://www.linkedin.com/in/unai-bernal-larraya">LinkedIn ↗</a></nav></header>
 <main>
-<div class="hero">
-<div>
+<div class="hero"><div>
 <small>Mathematics &amp; Data Analytics</small>
 <h1>Unai Bernal</h1>
-<p>I study mathematics at Anderson University and play goalkeeper for the men’s soccer team. I’m looking for a summer 2027 internship in data science or analytics.</p>
-<div class="actions"><button class="primary" onclick="document.querySelector('dialog').showModal()">View résumé</button><a href="#work">Explore my work ↓</a></div>
+<p>I’m studying mathematics at Anderson University after two years of data science at UPNA in Spain. I’m looking for a summer 2027 internship in data science, analytics or data engineering.</p>
+<div class="actions"><button class="primary" onclick="document.querySelector('dialog').showModal()">View résumé</button><a href="mailto:ubernallarraya@gmail.com">Email me ↗</a><a href="#work">See project ↓</a></div>
 </div>
-<aside>
-<small>Programming</small><p>Python, SQL, R and Java</p>
-<small>Data analysis</small><p>pandas, NumPy, Matplotlib and Seaborn</p>
-</aside>
-</div>
+<aside><small>Anderson University</small><p>4.0 GPA · Class of 2028<br>NCAA Division II goalkeeper</p>
+<small>Technical skills</small><p>Python, R, Java, SQL and Excel<br>MySQL, Oracle, pandas and NumPy</p></aside></div>
 <section id="work"><h2>Featured project</h2>
-<article><div>
-<small>Industrial IoT</small>
-<h3>Factory sensor simulation</h3>
-<p>I built a Java simulation of a factory floor with virtual sensors. The simulator writes each reading to MySQL, and I use a Python notebook to clean and explore the data.</p>
-<p>I can rerun the analysis on the same readings without having to restart the simulator.</p>
+<article><div><small>Java · MySQL · Python · R</small>
+<h3>IoT Factory</h3>
+<p>I built a multithreaded Java application that streams simulated factory sensor readings into MySQL. In Python, I cleaned up transmission errors and filtered out anomalies caused by concurrent sensor updates.</p>
+<p>I then compared five machines in R. Across 100 runs per machine, Machine 104 ran about 5.9°C hotter on average than Machine 100.</p>
 </div>
-<div class="diagram" aria-label="Data flow from simulation to analysis">
-<div class="step"><div class="icon" aria-hidden="true">{ }</div><div><strong>Java</strong><span>Generate sensor readings</span></div></div>
-<div class="step"><div class="icon" aria-hidden="true">▤</div><div><strong>MySQL</strong><span>Store and retrieve each run</span></div></div>
-<div class="step"><div class="icon" aria-hidden="true">[ ]</div><div><strong>Python</strong><span>Clean and explore the data</span></div></div>
-</div></article></section>
+<div class="chart" role="group" aria-label="Average temperature by simulated machine">
+<small>Mean temperature by machine (°C)</small>
+<div class="bar">100<i style="width:81.77%"></i>44.97</div>
+<div class="bar">101<i style="width:86.55%"></i>47.60</div>
+<div class="bar">102<i style="width:86.45%"></i>47.55</div>
+<div class="bar">103<i style="width:87.96%"></i>48.38</div>
+<div class="bar">104<i style="width:92.56%"></i>50.91</div>
+<p>500 simulated runs · Each run carries equal weight.</p>
+</div></article>
+<details><summary>Statistical analysis and model validation</summary>
+<p><b>Comparing machines.</b> Some runs ended earlier than others, so I calculated one mean temperature per run. Because the groups had unequal variances, I used Welch’s ANOVA (F = 59.26, p &lt; 0.001). After adjusting for ten comparisons with Holm’s method, I found no significant differences among machines 101, 102 and 103.</p>
+<p><b>Checking for drift.</b> I split the 600 steps of each reference run into three equal periods. Neither the repeated-measures ANOVA nor the Friedman test detected a systematic shift in mean temperature or ranks across periods.</p>
+<p><b>Estimating temperature.</b> In a separate dataset, I tested whether humidity and vibration could help estimate temperature at the same instant. I trained five regression models on the first 70% of the timeline and evaluated them on the remaining 30%.</p>
+<p><b>What held up on new data?</b> Predicting the training mean gave a root mean squared error of 5.764°C. The five models scored between 5.772°C and 5.882°C. I’d keep the simpler estimate for this dataset. Only three machines contributed complete readings to the 473 test observations, so the results tell us little about the other two machines or real equipment failures.</p>
+</details></section>
 <section id="education"><h2>Education</h2><div class="edu">
-<div><small>South Carolina, USA</small><h3>Anderson University</h3><p>B.S. in Mathematics, in progress<br>Minor in Data Analytics</p><p>NCAA Division II men’s soccer · Goalkeeper</p></div>
-<div><small>Pamplona, Spain</small><h3>Public University of Navarre</h3><p>I completed two years of data science coursework before transferring to Anderson. My studies included regression, statistical inference and data structures.</p></div>
-</div></section>
-</main>
-<footer><span>Unai Bernal</span><a href="https://github.com/unaibernal">GitHub ↗</a></footer>
+<div><small>Fall 2026 – Spring 2028 (expected)</small><h3>Anderson University</h3><p>B.S. in Mathematics · GPA 4.0<br>Minor in Data Analytics &amp; Computing</p><p>Men’s soccer goalkeeper · Anderson, SC</p></div>
+<div><small>September 2024 – June 2026</small><h3>Universidad Pública de Navarra</h3><p>Two years of data science coursework before transferring to Anderson University.</p><p>Pamplona, Spain</p></div>
+</div></section></main>
+<footer><a href="mailto:ubernallarraya@gmail.com">ubernallarraya@gmail.com</a><a href="https://www.linkedin.com/in/unai-bernal-larraya">LinkedIn ↗</a><a href="https://github.com/unaibernal">GitHub ↗</a></footer>
 <dialog aria-labelledby="name">
 <div class="line"><button class="primary" onclick="window.print()">Print / Save PDF</button><button onclick="this.closest('dialog').close()">Close ×</button></div>
-<h2 id="name">Unai Bernal</h2>
-<p><a href="https://github.com/unaibernal">github.com/unaibernal</a></p>
-<p>Mathematics student seeking a summer 2027 internship in data science or analytics.</p>
+<h2 id="name">Unai Bernal Larraya</h2>
+<p><a href="mailto:ubernallarraya@gmail.com">ubernallarraya@gmail.com</a> · <a href="https://www.linkedin.com/in/unai-bernal-larraya">linkedin.com/in/unai-bernal-larraya</a></p>
 <h3>Education</h3>
-<p><b>Anderson University</b> · South Carolina, USA<br>B.S. in Mathematics, in progress · Minor in Data Analytics</p>
-<p><b>Public University of Navarre</b> · Pamplona, Spain<br>Two years of coursework in data science, including probability, statistical inference, regression and data structures.</p>
-<h3>Project experience</h3>
-<p><b>IoT Factory</b> · Java, MySQL, Python</p>
-<ul><li>Built a Java simulator that generates readings from virtual factory sensors and records them in MySQL.</li><li>Queried the database from a Python notebook to clean the readings and explore patterns across observations.</li></ul>
+<p><b>Anderson University</b> · Anderson, SC · Expected Spring 2028<br>B.S. in Mathematics · Minor in Data Analytics &amp; Computing · GPA 4.0<br>NCAA Division II student-athlete, men’s soccer</p>
+<p><b>Universidad Pública de Navarra</b> · Pamplona, Spain · 2024–2026<br>Two years of undergraduate study in Data Science · GPA 3.3</p>
+<p><b>IES Biurdana BHI</b> · Pamplona, Spain · 2022–2024<br>Science and Technology diploma with honors · Highest academic record in graduating class</p>
+<h3>IoT Factory · Java, MySQL, Python and R</h3>
+<ul><li>Built a multithreaded Java client-server application to simulate industrial sensors and designed a relational MySQL database for their readings.</li>
+<li>Developed a Python pipeline to restructure sensor data and filter errors caused by concurrent updates and transmission faults.</li>
+<li>Compared five machines across 500 simulated runs using Welch’s ANOVA and Holm-adjusted pairwise tests in R.</li>
+<li>Evaluated five regression models on 473 held-out observations. The training mean achieved the lowest RMSE (5.764°C).</li></ul>
 <h3>Technical skills</h3>
-<p>Python, R, SQL, Java, Git, pandas, NumPy, Matplotlib, Seaborn</p>
-<h3>Athletics &amp; languages</h3>
-<p>Goalkeeper, Anderson University men’s soccer · NCAA Division II</p>
-<p>Spanish, Basque and English</p>
-</dialog>
-</body></html>
-
+<p><b>Programming and databases</b> · Python, Java, R, SQL, MySQL, Oracle, Excel</p>
+<p><b>Data analysis</b> · pandas, NumPy, Matplotlib, Seaborn, data cleaning and visualization</p>
+<p><b>Statistics and machine learning</b> · Inference, regression, classification, decision trees, clustering and model validation</p>
+<h3>Languages</h3><p>Spanish (native) · English (full professional proficiency) · Basque (C1)</p>
+</dialog></body></html>
