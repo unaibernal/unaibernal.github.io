@@ -1,66 +1,131 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unai Bernal — Mathematics & Data Analytics</title>
-<meta name="description" content="Unai Bernal’s portfolio. Explore a factory sensor simulation built with Java, SQL and Python.">
+<meta name="description" content="Unai Bernal, mathematics student at Anderson University. Projects in programming and data analysis.">
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(88%,1180px);background:#faf9f5;color:#191b24;font:17px/1.6 Arial,sans-serif}
-header,nav,footer,.actions,summary{display:flex;align-items:center;gap:26px}header,footer,summary{justify-content:space-between}header{height:92px;border-bottom:1px solid #ccc;font-size:15px}
-a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#2847db}header b{font:bold 25px Arial;letter-spacing:-2px}em,span,small{color:#2548da}
-main,section{display:grid;grid-template-columns:1fr 1fr;align-items:center}main{min-height: min(680px,74vh);padding:62px 0;gap:2%}
-h1,h2,h3{font:normal clamp(64px,8.2vw,118px)/1 Georgia;letter-spacing:-.07em;margin:24px 0}h2{font-size:clamp(44px,5vw,72px);margin-top:0}h3{font-size:36px;letter-spacing:-.04em}
-p{color:#494e59;max-width:47ch}main p{font-size:clamp(18px,1.55vw,22px);max-width:36ch}
-small{font:600 12px monospace;letter-spacing:.1em;text-transform:uppercase}
-.actions{margin-top:36px;font-size:15px}.primary{background:#2548da;color:white!important;padding:14px 22px;border-radius:28px}.primary:hover{background:#1734a8}
-figure{margin:0;min-width:0}canvas{width:100%;display:block;aspect-ratio:1.32}
-label{display:flex;justify-content:center;gap:14px;align-items:center;font:12px monospace;color:#555}input{accent-color:#2548da;width:32%}
-section{border-top:1px solid #bbb;padding:68px 0;gap:6%;align-items:start}
-article{background:#142866;color:white;padding:8%;border-radius:16px}article p{color:#d8e2ff}article small{color:#a7c7ff}summary{cursor:pointer;border-top:1px solid #ffffff50;padding-top:18px;margin-top:30px}summary:after{content:"+";font-size:24px}details[open] summary:after{content:"−"}footer{border-top:1px solid #ccc;padding:30px 0;font-size:14px}
-@media(max-width:800px){main,section{grid-template-columns:1fr;gap:32px;padding:44px 0}header{height:72px}nav,.actions{gap:16px}figure{max-width:500px;width:100%;margin:auto}h1{font-size:16vw}small{font-size:11px}body{font-size:16px}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#9aefc5;--line:#303937;--soft:#b5c1bd}
+body{margin:auto;width:min(88%,1100px);background:#101615;color:#f5f6ef;font:17px/1.6 'Segoe UI',Arial,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+nav{gap:30px;font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--mint)}
+.logo{font:900 25px Arial;letter-spacing:-2px}
+.logo span,small,summary{color:var(--mint)}
+.intro{padding:clamp(55px,6.6vw,96px) 0}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(52px,9vw,126px)/1 Arial;letter-spacing:-.08em;margin:0 0 24px -.045em}
+.intro p{font-size:clamp(19px,2vw,26px);max-width:51ch;letter-spacing:-.025em;line-height:1.45}
+p{color:var(--soft)}
+h2{font-size:26px;letter-spacing:-1px;font-weight:550;margin-bottom:22px}
+article{border-radius:18px;border:1px solid var(--line);background:#18201f;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr}
+.art{background:#a3e6c6;display:grid;place-items:center;position:relative;overflow:hidden;min-height:320px}
+canvas{width:100%;display:block;image-rendering:pixelated}
+.copy{padding:clamp(26px,4vw,55px);align-self:center}
+small{font:14px Consolas,monospace}
+h3{font-size:clamp(36px,4vw,52px);line-height:1.1;letter-spacing:-.055em;margin:12px 0 20px}
+summary{cursor:pointer;list-style:none;font-weight:600;margin-top:24px;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary:after{content:" +";margin-left:8px}details[open] summary:after{content:" −"}
+details p{margin-top:16px;font-size:16px}strong{color:#eef8f3}
+#about{margin:76px 0;display:grid;grid-template-columns:1fr 2fr;border-top:1px solid var(--line);padding-top:45px}
+#about p{max-width:60ch;font-size:19px}
+#about p+p{margin-top:18px}
+footer{padding:26px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+@media(max-width:760px){header{height:66px}nav{gap:17px;font-size:14px}article,#about{display:block}.art{min-height:0}h1{font-size:15vw}.intro{padding:54px 0}#about{margin:48px 0;padding-top:30px}#about p{font-size:17px}h2{margin-bottom:15px}}
 </style>
-<header id="top"><b>UB<span>.</span></b><nav><a href="#work">Projects</a><a href="#about">About</a></nav></header>
-<main><div><small>Mathematics & Data Analytics</small>
-<h1>Unai Bernal<span>.</span></h1>
-<p>I study mathematics at Anderson University. I build simulations and use statistics to understand the data they produce.</p>
-<div class="actions"><a class="primary" href="#work">Explore my work ↓</a><a href="#about">About me</a></div></div>
-<figure><canvas width="1320" height="1000" aria-label="Wireframe plot of a damped radial wave"></canvas>
-<label>Wave frequency <input type="range" min="1" max="7" step=".1" value="3.2"><output>3.2</output></label></figure></main>
-<section id="work"><div><h2>Selected work</h2><small>Data engineering / Simulation</small>
-<p>How do you turn a continuous stream of sensor readings into a dataset you can actually analyze?</p></div>
-<article><small>Java &nbsp; / &nbsp; SQL &nbsp; / &nbsp; Python</small><h3>IoT Factory</h3>
-<p>I built a virtual factory in Java, stored its sensor readings in a SQL database and used a Python notebook to clean and explore the data.</p>
-<details><summary>Inside the pipeline</summary>
-<p><strong>Simulation.</strong> Java generates readings from virtual sensors, so I can work with industrial data without physical equipment.</p>
-<p><strong>Storage.</strong> A SQL database keeps the readings available after the simulation ends. I can revisit the same run as I refine the analysis.</p>
-<p><strong>Analysis.</strong> I query the database from Python and inspect the readings in a notebook. My next step is to compare groups statistically in R.</p></details></article></section>
-<section id="about"><h2>About me</h2><div>I’m from Pamplona, Spain. After two years studying Data Science at the Public University of Navarre, I moved to South Carolina to pursue a B.S. in Mathematics with a minor in Data Analytics at Anderson University.
-<p>Outside the classroom, I play goalkeeper in NCAA Division II. I’m particularly interested in data engineering, machine learning and applied statistics.</p>
-<small>Tools I use</small><p>Python · R · SQL · Java · Git</p></div></section>
-<footer>Unai Bernal<a href="#top">Back to top ↑</a></footer>
+</head>
+<body>
+<header id="top"><a class="logo" href="#top" aria-label="Unai Bernal home">UB<span>.</span></a><nav><a href="#work">Projects</a><a href="#about">About</a><a href="https://github.com/unaibernal">GitHub ↗</a></nav></header>
+<main>
+<div class="intro">
+<h1>Unai Bernal</h1>
+<p>I’m a mathematics student at Anderson University in South Carolina, with a minor in data analytics.</p>
+</div>
+<section id="work">
+<h2>Projects</h2>
+<article>
+<div class="art"><canvas width="288" height="200" role="img" aria-label="Pixel art of a factory with a conveyor belt, storage tanks and a loading dock"></canvas></div>
+<div class="copy">
+<small>Java &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Python</small>
+<h3>IoT Factory</h3>
+<p>I built a factory simulator in Java. Each virtual sensor sends readings to a SQL database, which I query from a Python notebook to clean and analyze the data.</p>
+<details><summary>How it works</summary>
+<p>The simulator and notebook run independently. I can stop the factory, change how I clean the data and run the analysis again on the same readings.</p>
+<p>I plan to use R for the next step, comparing group means with an analysis of variance (ANOVA).</p></details>
+</div>
+</article>
+</section>
+<section id="about"><h2>About me</h2><div>
+<p>I grew up in Pamplona, Spain, and spent two years studying data science at the Public University of Navarre before moving to the US.</p>
+<p>At Anderson, I split my time between my degree and playing goalkeeper for the men’s soccer team.</p>
+</div></section>
+</main>
+<footer><a href="https://github.com/unaibernal">github.com/unaibernal ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
-const ctx=document.querySelector('canvas').getContext('2d');
-const slider=document.querySelector('input');
-function draw(){
- const frequency=Number(slider.value);
- document.querySelector('output').value=frequency.toFixed(1);
- ctx.clearRect(0,0,1320,1000);
- ctx.strokeStyle='#2548da';ctx.lineWidth=1.8;ctx.fillStyle='#faf9f5';
- function project(i,j){
-  const x=i/36,y=j/36,r=Math.hypot(x,y);
-  const height=Math.cos(frequency*r*3.1)*Math.exp(-2.8*r*r);
-  return [660+356*x-288*y,536+182*x+234*y-402*height];
- }
- for(let j=-36;j<36;j++){
-  ctx.beginPath();
-  for(let i=-36;i<=36;i++)ctx.lineTo(...project(i,j));
-  for(let i=36;i>=-36;i--)ctx.lineTo(...project(i,j+1));
-  ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.beginPath();
-  for(let i=-36;i<=36;i++){ctx.moveTo(...project(i,j));ctx.lineTo(...project(i,j+1))}
-  ctx.stroke();
- }
+const g=document.querySelector('canvas').getContext('2d');
+const ink='#112e30', light='#eff6d3', teal='#387674', dark='#1c5154', pale='#94d2b2', orange='#ff994e';
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function line(x,y,X,Y,c){
+ const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);
+ for(let i=0;i<=n;i++)rect(Math.round(x+(X-x)*i/n),Math.round(y+(Y-y)*i/n),1,1,c)
 }
-slider.oninput=draw;draw();
+function face(points,c){
+ g.beginPath();for(const p of points)g.lineTo(...p);g.closePath();g.fillStyle=c;g.fill();
+ points.forEach((p,i)=>line(...p,...points[(i+1)%points.length],ink))
+}
+function block(x,y,w,d,h,top=light,left=teal,right=dark){
+ const a=[x,y-h],b=[x+w,y-h-w/2],c=[x+w-d,y-h-(w+d)/2],e=[x-d,y-h-d/2];
+ face([a,b,[b[0],b[1]+h],[x,y]],right);
+ face([a,e,[e[0],e[1]+h],[x,y]],left);
+ face([a,b,c,e],top)
+}
+for(let x=0;x<288;x+=8)for(let y=0;y<200;y+=8)rect(x,y,1,1,'#80caae');
+block(148,185,112,120,6,'#76b69b',dark,ink);
+for(let i=0;i<9;i++)line(158+i*10,167-i*5,163+i*10,165-i*5,light);
+function stack(x,y,h){
+ block(x,y,10,10,h,ink,light,teal);
+ for(let i=6;i<30;i+=13)block(x,y-h+i,10,10,6,orange,orange,'#b75b37');
+ block(x,y-h,12,12,4,ink,teal,dark)
+}
+stack(142,100,67);stack(169,91,65);
+block(142,140,80,62,38);
+for(let k=0;k<3;k++){
+ const x=100+k*21,y=81+k*10.5;
+ face([[x,y],[x,y-14],[x+80,y-54],[x+80,y-40]],dark);
+ face([[x,y-14],[x+21,y+10.5],[x+101,y-29.5],[x+80,y-54]],light);
+ face([[x,y],[x,y-14],[x+21,y+10.5]],teal);
+ for(let i=4;i<80;i+=6)line(x+i,y-14-i/2,x+i+20,y+10-i/2,pale)
+}
+for(let i=0;i<7;i++){
+ const x=85+8*i,y=81+4*i;
+ rect(x,y,6,14,ink);rect(x+1,y+1,4,5,light);rect(x+1,y+8,4,4,orange)
+}
+for(let i=0;i<9;i++){
+ const x=148+8*i,y=104-i*4;
+ rect(x,y,6,8,ink);rect(x+1,y+1,4,5,i%3?orange:light)
+}
+block(173,153,42,24,24);
+block(173,130,44,26,3,light,pale,teal);
+for(let i=0;i<2;i++){
+ const x=178+i*19,y=149-i*9.5;
+ for(let j=0;j<14;j++)line(x+j,y-j/2,x+j,y-j/2-15,ink);
+ for(let j=0;j<4;j++)line(x,y-14+j*3,x+13,y-20+j*3,teal);
+ block(x+6,y+3,9,8,8,light,orange,'#ac5934')
+}
+for(let i=0;i<2;i++){
+ const x=59+i*22,y=118+i*11;
+ rect(x-9,y-36,19,36,ink);
+ for(let j=0;j<34;j++){g.fillStyle=[teal,light,light,dark][Math.floor(j/9)];g.beginPath();g.ellipse(x,y-3-j,9,4,0,0,7);g.fill()}
+ g.fillStyle=light;g.beginPath();g.ellipse(x,y-37,9,4,0,0,7);g.fill();g.strokeStyle=ink;g.stroke();
+ block(x,y-37,4,4,3)
+}
+block(131,157,12,42,6,ink,teal,dark);
+for(let i=0;i<4;i++)block(100+i*10,135+i*5,7,7,7,light,orange,'#a25237');
 </script>
-</html>
+</body></html>
+
